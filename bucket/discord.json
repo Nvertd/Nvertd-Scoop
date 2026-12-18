@@ -1,13 +1,13 @@
 {
-    "version": "0.0.0",
+    "version": "1.0.9274",
     "description": "Discord, installed with the official installer (updates itself; Phoenix can be switched on in Settings)",
     "homepage": "https://discord.com",
     "license": {
         "identifier": "Freeware",
         "url": "https://discord.com/terms"
     },
-    "url": "https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64#/DiscordSetup.exe",
-    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "url": "https://stable.dl2.discordapp.net/distro/app/stable/win/x64/1.0.9274/DiscordSetup.exe",
+    "hash": "8cd197b8fdc0620dbf7aa15484bdd68f63536bce7ce6e290e301742de47bcb1e",
     "installer": {
         "script": [
             "if (Test-Path \"$env:LOCALAPPDATA\\Discord\\Update.exe\") {",
