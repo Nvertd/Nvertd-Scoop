@@ -1,0 +1,47 @@
+{
+    "version": "0.0.0",
+    "description": "Discord, installed with the official installer (updates itself; Phoenix can be switched on in Settings)",
+    "homepage": "https://discord.com",
+    "license": {
+        "identifier": "Freeware",
+        "url": "https://discord.com/terms"
+    },
+    "url": "https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64#/DiscordSetup.exe",
+    "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "installer": {
+        "script": [
+            "if (Test-Path \"$env:LOCALAPPDATA\\Discord\\Update.exe\") {",
+            "    Write-Host 'Discord is already installed and updates itself; skipping the installer.'",
+            "} else {",
+            "    Start-Process \"$dir\\DiscordSetup.exe\" -ArgumentList '-s' -Wait",
+            "}"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$update = \"$env:LOCALAPPDATA\\Discord\\Update.exe\"",
+            "if ($cmd -eq 'uninstall' -and (Test-Path $update)) {",
+            "    Get-Process Discord -ErrorAction SilentlyContinue | Stop-Process -Force",
+            "    Start-Process $update -ArgumentList '--uninstall', '-s' -Wait",
+            "}"
+        ]
+    },
+    "notes": [
+        "Discord is installed in %LOCALAPPDATA%\\Discord and updates itself.",
+        "'scoop update' only tracks the version; 'scoop uninstall' removes Discord."
+    ],
+    "checkver": {
+        "script": [
+            "$req = [System.Net.HttpWebRequest]::Create('https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x64')",
+            "$req.Method = 'HEAD'",
+            "$req.AllowAutoRedirect = $false",
+            "$res = $req.GetResponse()",
+            "$res.Headers['Location']",
+            "$res.Close()"
+        ],
+        "regex": "(?<url>https://\\S+/(?<version>[\\d.]+)/DiscordSetup\\.exe)"
+    },
+    "autoupdate": {
+        "url": "$matchUrl"
+    }
+}
