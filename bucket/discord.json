@@ -13,7 +13,7 @@
             "if (Test-Path \"$env:LOCALAPPDATA\\Discord\\Update.exe\") {",
             "    Write-Host 'Discord is already installed and updates itself; skipping the installer.'",
             "} else {",
-            "    Start-Process \"$dir\\DiscordSetup.exe\" -ArgumentList '-s' -Wait",
+            "    Start-Process \"$dir\\DiscordSetup.exe\" -Wait",
             "}"
         ]
     },
