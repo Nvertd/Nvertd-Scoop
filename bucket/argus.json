@@ -1,28 +1,48 @@
 {
     "version": "0.9.1",
-    "description": "Fast, modern, information-rich task manager for Windows (portable)",
+    "description": "Fast, modern, information-rich task manager for Windows (official installer, Program Files)",
     "homepage": "https://argustask.com",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.1/Argus_0.9.1_x64.exe#/argus.exe",
-            "hash": "5a31d747612d70aaa94b4ea3822defb1ca948f0c1aa236446dc56589cd53d541"
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.1/Argus_0.9.1_x64-setup.exe#/setup.exe",
+            "hash": "8c77e69b1467583408d2921f0a025a4cd51c494456d05f90190c26233b3af918"
         },
         "arm64": {
-            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.1/Argus_0.9.1_arm64.exe#/argus.exe",
-            "hash": "ccbdd00e3eb15de7643af1c1be4555e1bb2d155b7f01a16e1f401d69706cb77d"
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.1/Argus_0.9.1_arm64-setup.exe#/setup.exe",
+            "hash": "484ab42f009af91e832ea0d91dd8c7fed69af8c88fb832115d1f0fcbe7350423"
         }
     },
-    "shortcuts": [
-        [
-            "argus.exe",
-            "Argus"
+    "installer": {
+        "script": [
+            "$keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Argus', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Argus'",
+            "$installed = $keys | ForEach-Object { Get-ItemProperty $_ -ErrorAction SilentlyContinue } | Select-Object -First 1",
+            "$current = $null",
+            "if ($installed) { try { $current = [version]$installed.DisplayVersion } catch { $current = [version]'999.0' } }",
+            "if ($current -and $current -ge [version]$version) {",
+            "    Write-Host \"Argus $($installed.DisplayVersion) is already installed and updates itself; skipping the installer.\"",
+            "} else {",
+            "    Write-Host 'Running the Argus installer (approve the admin prompt)...'",
+            "    Start-Process \"$dir\\setup.exe\" -ArgumentList '/P' -Wait",
+            "}"
         ]
-    ],
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    $keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Argus', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Argus'",
+            "    $installed = $keys | ForEach-Object { Get-ItemProperty $_ -ErrorAction SilentlyContinue } | Select-Object -First 1",
+            "    if ($installed -and $installed.UninstallString) {",
+            "        Write-Host 'Running the Argus uninstaller (approve the admin prompt)...'",
+            "        Start-Process $installed.UninstallString.Trim('\"') -ArgumentList '/P'",
+            "    }",
+            "}"
+        ]
+    },
     "notes": [
-        "Settings and history are kept in %APPDATA% and %LOCALAPPDATA%\\dev.argus.taskmanager, outside scoop.",
-        "Do not install the privileged service or Task Manager replacement from this copy: the scoop folder is writable",
-        "without admin rights, which Argus's docs warn is a privilege-escalation risk. Use the official installer for those."
+        "Argus is installed in Program Files by its own installer and updates itself.",
+        "'scoop update' runs the installer only when your copy is older than the bucket's version.",
+        "Settings and history stay in %APPDATA% and %LOCALAPPDATA%\\dev.argus.taskmanager."
     ],
     "checkver": {
         "github": "https://github.com/Ray-lea/Argus"
@@ -30,10 +50,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe#/argus.exe"
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64-setup.exe#/setup.exe"
             },
             "arm64": {
-                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_arm64.exe#/argus.exe"
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_arm64-setup.exe#/setup.exe"
             }
         }
     }
