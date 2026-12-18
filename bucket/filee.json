@@ -1,0 +1,47 @@
+{
+    "version": "2.7.0",
+    "description": "Free, open-source drag-and-drop file converter (portable)",
+    "homepage": "https://filee.sh",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/KnifeLemon/Filee/releases/download/v2.7.0/Filee-2.7.0-win-Portable.zip",
+            "hash": "54eeaeca7fba17de06acb259e7977e60d15954c42acb74f80282589baac6ca0c"
+        },
+        "arm64": {
+            "url": "https://github.com/KnifeLemon/Filee/releases/download/v2.7.0/Filee-2.7.0-win-arm64-Portable.zip",
+            "hash": "fd5c35068d90e6a381a905a6f40bdb761d8392cd2b2fee38c2411f31d99e1504"
+        }
+    },
+    "bin": [
+        [
+            "filee-cli.exe",
+            "filee"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Filee.exe",
+            "Filee"
+        ]
+    ],
+    "persist": "data",
+    "notes": [
+        "Settings, history and downloaded engines are kept in scoop's persist folder.",
+        "Turn off 'Check for updates' in Filee's About page and update with 'scoop update' instead.",
+        "The portable copy has no Explorer right-click menu or start-at-sign-in."
+    ],
+    "checkver": {
+        "github": "https://github.com/KnifeLemon/Filee"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/KnifeLemon/Filee/releases/download/v$version/Filee-$version-win-Portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/KnifeLemon/Filee/releases/download/v$version/Filee-$version-win-arm64-Portable.zip"
+            }
+        }
+    }
+}
