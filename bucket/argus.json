@@ -24,7 +24,9 @@
         "Do not install the privileged service or Task Manager replacement from this copy: the scoop folder is writable",
         "without admin rights, which Argus's docs warn is a privilege-escalation risk. Use the official installer for those."
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/Ray-lea/Argus"
+    },
     "autoupdate": {
         "architecture": {
             "64bit": {
