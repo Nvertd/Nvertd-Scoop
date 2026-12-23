@@ -1,0 +1,49 @@
+{
+    "version": "2.01",
+    "description": "Windows driver bundle for the Framework Laptop 13 and 13 Pro (AMD Ryzen AI 300 Series), without the BIOS",
+    "homepage": "https://resources.frame.work/downloads/laptop-13-pro/amd-ryzen-ai-300-series",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://frame.work/terms-of-sale"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://downloads.frame.work/driver/Framework13_AMD_RyzenAI300_drivers_W11_v201_2026_08_06.exe#/setup.exe",
+            "hash": "3ab7dc9e8d7dd8673c3f91e815e94856fd13d000c24c3cc4c6dc5b6952a4609a"
+        }
+    },
+    "installer": {
+        "script": [
+            "Write-Host 'Running the Framework driver installer (approve the admin prompt)...'",
+            "Write-Host 'This takes several minutes and the screen may go black for a moment. Save your work first.'",
+            "try {",
+            "    Start-Process \"$dir\\setup.exe\" -ArgumentList '-u' -Verb RunAs -Wait -ErrorAction Stop",
+            "} catch {",
+            "    abort \"The driver installer did not start: $($_.Exception.Message) Run 'scoop install $app' to try again.\"",
+            "}",
+            "Remove-Item \"$dir\\setup.exe\" -ErrorAction SilentlyContinue"
+        ]
+    },
+    "notes": [
+        "Restart Windows to finish installing the drivers. The installer does not restart it for you.",
+        "The installer's log is %TEMP%\\frameworkinstall.txt.",
+        "Each run also turns on automatic screen brightness and Enhanced Sign-in Security.",
+        "'scoop uninstall' leaves the drivers in place.",
+        "To keep 'scoop update *' from installing drivers, run 'scoop hold framework13-amd-ai300-drivers'.",
+        "The download is about 1 GB; 'scoop cache rm framework13-amd-ai300-drivers' frees that space."
+    ],
+    "checkver": {
+        "regex": "/driver/(?<file>Framework13_AMD_RyzenAI300_drivers_\\w+)\\.exe\"[^>]*>Windows Driver Bundle v(?<version>[\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://downloads.frame.work/driver/$matchFile.exe#/setup.exe",
+                "hash": {
+                    "url": "https://resources.frame.work/downloads/laptop-13-pro/amd-ryzen-ai-300-series",
+                    "regex": "$basename</span>[\\s\\S]{0,200}?SHA256\\W+$sha256"
+                }
+            }
+        }
+    }
+}
