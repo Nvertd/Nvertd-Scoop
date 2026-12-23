@@ -1,0 +1,67 @@
+{
+    "version": "5.14.1",
+    "description": "Configuration software for TourBox controllers (official installer, Program Files)",
+    "homepage": "https://www.tourboxtech.com/en/downloads/windows/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://www.tourboxtech.com/en/terms-of-use"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://cdn.tourboxtech.com/prod/console/TourBoxConsoleSetup_5.14.1_261216192445.zip",
+            "hash": "5a4e94bbe73ad49fa4c3844d757df7fdaeb2a4a84f3ec42c7c02e360a730c554"
+        }
+    },
+    "installer": {
+        "script": [
+            "$keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\TourBox Console', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\TourBox Console'",
+            "$installed = $keys | ForEach-Object { Get-ItemProperty $_ -ErrorAction SilentlyContinue } | Select-Object -First 1",
+            "$current = $null",
+            "if ($installed) { try { $current = [version]$installed.DisplayVersion } catch { $current = $null } }",
+            "if ($current -and $current -ge [version]$version) {",
+            "    Write-Host \"TourBox Console $($installed.DisplayVersion) is already installed; skipping the installer.\"",
+            "} else {",
+            "    $setup = Get-ChildItem $dir -Filter '*Setup*.exe' -Recurse | Select-Object -First 1",
+            "    if (!$setup) { abort 'The TourBox Console installer was not found in the download.' }",
+            "    Write-Host 'Running the TourBox Console installer (approve the admin prompt)...'",
+            "    $process = Start-Process $setup.FullName -ArgumentList '/S' -Verb RunAs -Wait -PassThru",
+            "    if (!$process -or $process.ExitCode -ne 0) { abort \"The TourBox Console installer did not finish (exit code $($process.ExitCode)).\" }",
+            "}"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    $keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\TourBox Console', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\TourBox Console'",
+            "    $installed = $keys | ForEach-Object { Get-ItemProperty $_ -ErrorAction SilentlyContinue } | Select-Object -First 1",
+            "    if ($installed -and $installed.UninstallString) {",
+            "        Write-Host 'Running the TourBox Console uninstaller (approve the admin prompt)...'",
+            "        Start-Process $installed.UninstallString.Trim('\"') -ArgumentList '/S' -Verb RunAs -Wait",
+            "    }",
+            "}"
+        ]
+    },
+    "notes": [
+        "TourBox Console is installed in Program Files by its own installer.",
+        "Close TourBox Console before running 'scoop update' or 'scoop uninstall' on it."
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/t/TourBox/TourBoxConsole",
+        "script": [
+            "$latest = ($page | ConvertFrom-Json) | ForEach-Object { $_.name } | Where-Object { $_ -match '^\\d+(\\.\\d+)+$' } | Sort-Object { [version]$_ } | Select-Object -Last 1",
+            "(New-Object System.Net.WebClient).DownloadString(\"https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/t/TourBox/TourBoxConsole/$latest/TourBox.TourBoxConsole.installer.yaml\")"
+        ],
+        "regex": "PackageVersion: (?<version>[\\d.]+)[\\s\\S]+?InstallerUrl: https://cdn\\.tourboxtech\\.com/prod/console/(?<file>\\S+)\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://cdn.tourboxtech.com/prod/console/$matchFile.zip",
+                "hash": {
+                    "url": "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/t/TourBox/TourBoxConsole/$version/TourBox.TourBoxConsole.installer.yaml",
+                    "regex": "InstallerSha256: $sha256"
+                }
+            }
+        }
+    }
+}
