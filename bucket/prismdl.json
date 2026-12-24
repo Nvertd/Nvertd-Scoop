@@ -1,12 +1,12 @@
 {
-    "version": "1.4.3",
+    "version": "1.4.4",
     "description": "Download manager and accelerator for files, videos and torrents (portable)",
     "homepage": "https://prismdl.site/",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.4.3/Prism-1.4.3-windows-x64-portable.zip",
-            "hash": "a3f97688dd4b34622b40c072e7ad2740b370dbed8ed4be756d10d86ddc458cc5"
+            "url": "https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.4.4/Prism-1.4.4-windows-x64-portable.zip",
+            "hash": "fd1c4c988f1b1ea613b8373083084cc5710427bf12d0d0bceafedc6096c8b9fc"
         }
     },
     "shortcuts": [
