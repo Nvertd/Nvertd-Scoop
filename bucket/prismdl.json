@@ -1,0 +1,46 @@
+{
+    "version": "1.4.3",
+    "description": "Download manager and accelerator for files, videos and torrents (portable)",
+    "homepage": "https://prismdl.site/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/FortoGraphy/prism-download-manager/releases/download/v1.4.3/Prism-1.4.3-windows-x64-portable.zip",
+            "hash": "a3f97688dd4b34622b40c072e7ad2740b370dbed8ed4be756d10d86ddc458cc5"
+        }
+    },
+    "shortcuts": [
+        [
+            "prism.exe",
+            "Prism Download Manager"
+        ]
+    ],
+    "persist": "data",
+    "pre_uninstall": [
+        "if ($cmd -eq 'uninstall') {",
+        "    & \"$dir\\prism-native-host.exe\" unregister | Out-Null",
+        "    $run = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+        "    if ((Get-ItemProperty $run -ErrorAction Ignore).Prism -like \"*$(Split-Path $dir)\\*\") {",
+        "        Remove-ItemProperty $run -Name 'Prism' -ErrorAction Ignore",
+        "    }",
+        "}"
+    ],
+    "notes": [
+        "Prism starts with Windows by default; you can turn that off in its settings.",
+        "Before 'scoop update' or 'scoop uninstall', quit Prism from the tray and close any browser that uses its extension.",
+        "Settings, history and downloaded tools are kept in scoop's persist folder."
+    ],
+    "checkver": {
+        "github": "https://github.com/FortoGraphy/prism-download-manager"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/FortoGraphy/prism-download-manager/releases/download/v$version/Prism-$version-windows-x64-portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}

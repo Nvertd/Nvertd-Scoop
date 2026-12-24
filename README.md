@@ -20,4 +20,5 @@ scoop bucket add nvertd https://github.com/Nvertd/Nvertd-Scoop
 | [Filee](https://filee.sh) | Drag-and-drop file converter (portable). | `scoop install nvertd/filee` |
 | [Framework 13 drivers](https://resources.frame.work/downloads/laptop-13-pro/amd-ryzen-ai-300-series) | Windows driver bundle for the Framework Laptop 13 and 13 Pro (AMD Ryzen AI 300 Series), without the BIOS. Asks for admin approval and needs a restart. | `scoop install nvertd/framework13-amd-ai300-drivers` |
 | [PixelPerch](https://github.com/Rover1218/PixelPerch) | Dynamic island and glass dock (taskbar replacement) for Windows 11. | `scoop install nvertd/pixelperch` |
+| [Prism Download Manager](https://prismdl.site/) | Download manager and accelerator for files, videos and torrents (portable). | `scoop install nvertd/prismdl` |
 | [TourBox Console](https://www.tourboxtech.com/en/downloads/windows/) | Configuration software for TourBox controllers. Uses the official installer, which asks for admin approval. | `scoop install nvertd/tourbox-console` |
