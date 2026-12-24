@@ -14,6 +14,7 @@ scoop bucket add nvertd https://github.com/Nvertd/Nvertd-Scoop
 
 | App | Description | Install command |
 | --- | --- | --- |
+| [Aeri (ytm-rs)](https://aerimusic.app/) | Fast, native YouTube Music desktop app (portable). | `scoop install nvertd/ytm-rs` |
 | [Argus](https://argustask.com) | Fast, modern task manager. Uses the official installer, which asks for admin approval. | `scoop install nvertd/argus` |
 | [Discord](https://discord.com) | The regular Discord app, from the official installer. It updates itself. | `scoop install nvertd/discord` |
 | [Filee](https://filee.sh) | Drag-and-drop file converter (portable). | `scoop install nvertd/filee` |

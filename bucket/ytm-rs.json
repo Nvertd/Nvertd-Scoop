@@ -1,0 +1,47 @@
+{
+    "version": "0.5.0",
+    "description": "Aeri (formerly ytm-rs), a fast, native YouTube Music desktop app (portable)",
+    "homepage": "https://aerimusic.app/",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/aeri-portable-0.5.0.zip",
+            "hash": "9ac63227bf825c00cb94b533728b886d46fc8c1b92b03f6175f8f7836b54b920"
+        },
+        "arm64": {
+            "url": "https://github.com/grapedjuice/ytm-rs/releases/download/v0.5.0/aeri-portable-0.5.0-arm64.zip",
+            "hash": "a35955244c55a56f49b44dcecdf4a9eafa42e22698ecbff5d207cfbf92574876"
+        }
+    },
+    "pre_install": [
+        "if (!(Test-Path \"$persist_dir\\data\\app.ron\")) {",
+        "    New-Item \"$dir\\data\" -ItemType Directory -Force | Out-Null",
+        "    Set-Content \"$dir\\data\\app.ron\" '{\"auto_update\":\"0\"}' -Encoding Ascii",
+        "}"
+    ],
+    "shortcuts": [
+        [
+            "ytm-rs.exe",
+            "Aeri"
+        ]
+    ],
+    "persist": "data",
+    "notes": [
+        "The app is now called Aeri, so look for 'Aeri' in the Start menu.",
+        "Its own updater is turned off; updates come from 'scoop update'. Settings are kept in scoop's persist folder.",
+        "Before uninstalling, turn off opening at sign-in in Aeri's settings if you turned it on."
+    ],
+    "checkver": {
+        "github": "https://github.com/grapedjuice/ytm-rs"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/grapedjuice/ytm-rs/releases/download/v$version/aeri-portable-$version.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/grapedjuice/ytm-rs/releases/download/v$version/aeri-portable-$version-arm64.zip"
+            }
+        }
+    }
+}
