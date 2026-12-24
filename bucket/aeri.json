@@ -1,6 +1,6 @@
 {
     "version": "0.5.0",
-    "description": "Aeri (formerly ytm-rs), a fast, native YouTube Music desktop app (portable)",
+    "description": "Fast, native YouTube Music desktop app, formerly ytm-rs (portable)",
     "homepage": "https://aerimusic.app/",
     "license": "GPL-3.0-only",
     "architecture": {
@@ -27,7 +27,6 @@
     ],
     "persist": "data",
     "notes": [
-        "The app is now called Aeri, so look for 'Aeri' in the Start menu.",
         "Its own updater is turned off; updates come from 'scoop update'. Settings are kept in scoop's persist folder.",
         "Before uninstalling, turn off opening at sign-in in Aeri's settings if you turned it on."
     ],
