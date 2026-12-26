@@ -22,3 +22,4 @@ scoop bucket add nvertd https://github.com/Nvertd/Nvertd-Scoop
 | [PixelPerch](https://github.com/Rover1218/PixelPerch) | Dynamic island and glass dock (taskbar replacement) for Windows 11. | `scoop install nvertd/pixelperch` |
 | [Prism Download Manager](https://prismdl.site/) | Download manager and accelerator for files, videos and torrents (portable). | `scoop install nvertd/prismdl` |
 | [TourBox Console](https://www.tourboxtech.com/en/downloads/windows/) | Configuration software for TourBox controllers. Uses the official installer, which asks for admin approval. | `scoop install nvertd/tourbox-console` |
+| [USB Safely Remove](https://safelyremove.com/) | Safely removes USB and SATA devices and shows what is blocking them. Paid, with a 30-day trial. Uses the official installer, which asks for admin approval. | `scoop install nvertd/usb-safely-remove` |

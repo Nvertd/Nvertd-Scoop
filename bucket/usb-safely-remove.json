@@ -1,0 +1,58 @@
+{
+    "version": "7.5.1.1339",
+    "description": "Manager for safely removing USB and SATA devices (official installer, Program Files)",
+    "homepage": "https://safelyremove.com/",
+    "license": {
+        "identifier": "Shareware",
+        "url": "https://safelyremove.com/eula.htm"
+    },
+    "url": "https://safelyremove.com/assets/exe/usbsafelyremovesetup_7-5-1.exe#/setup.exe",
+    "hash": "8efceaf6070fd3ec48cdd7d6492e60d52433061d0067f6604b87c6803c8bd3a0",
+    "installer": {
+        "script": [
+            "$keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\USB Safely Remove_is1', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\USB Safely Remove_is1'",
+            "$installed = $keys | ForEach-Object { Get-ItemProperty $_ -ErrorAction SilentlyContinue } | Select-Object -First 1",
+            "$current = $null",
+            "if ($installed) { try { $current = [version]$installed.DisplayVersion } catch { $current = $null } }",
+            "if ($current -and $current -ge [version]$version) {",
+            "    Write-Host \"USB Safely Remove $($installed.DisplayVersion) is already installed; skipping the installer.\"",
+            "} else {",
+            "    Write-Host 'Running the USB Safely Remove installer (approve the admin prompt)...'",
+            "    $process = Start-Process \"$dir\\setup.exe\" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Verb RunAs -Wait -PassThru",
+            "    if (!$process -or $process.ExitCode -ne 0) { abort \"The USB Safely Remove installer did not finish (exit code $($process.ExitCode)).\" }",
+            "}"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    $keys = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\USB Safely Remove_is1', 'HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\USB Safely Remove_is1'",
+            "    $installed = $keys | ForEach-Object { Get-ItemProperty $_ -ErrorAction SilentlyContinue } | Select-Object -First 1",
+            "    if ($installed -and $installed.UninstallString) {",
+            "        Write-Host 'Running the USB Safely Remove uninstaller (approve the admin prompt)...'",
+            "        Start-Process $installed.UninstallString.Trim('\"') -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Verb RunAs -Wait",
+            "    }",
+            "}"
+        ]
+    },
+    "notes": [
+        "USB Safely Remove is installed in Program Files by its own installer.",
+        "It is paid software with a free 30-day trial. A license covers updates for a limited period, so check yours before running 'scoop update' on it.",
+        "Close USB Safely Remove before running 'scoop update' or 'scoop uninstall' on it."
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/c/CrystalRich/USBSafelyRemove",
+        "script": [
+            "$latest = ($page | ConvertFrom-Json) | ForEach-Object { $_.name } | Where-Object { $_ -match '^\\d+(\\.\\d+)+$' } | Sort-Object { [version]$_ } | Select-Object -Last 1",
+            "(New-Object System.Net.WebClient).DownloadString(\"https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/c/CrystalRich/USBSafelyRemove/$latest/CrystalRich.USBSafelyRemove.installer.yaml\")"
+        ],
+        "regex": "PackageVersion: (?<version>[\\d.]+)[\\s\\S]+?InstallerUrl: https://safelyremove\\.com/assets/exe/(?<file>\\S+)\\.exe"
+    },
+    "autoupdate": {
+        "url": "https://safelyremove.com/assets/exe/$matchFile.exe#/setup.exe",
+        "hash": {
+            "url": "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/c/CrystalRich/USBSafelyRemove/$version/CrystalRich.USBSafelyRemove.installer.yaml",
+            "regex": "InstallerSha256: $sha256"
+        }
+    }
+}
