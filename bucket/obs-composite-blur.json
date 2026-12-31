@@ -1,0 +1,33 @@
+{
+    "version": "1.6.1",
+    "description": "Blur filter plugin for OBS Studio, with Gaussian, box, Kawase, pixelate and temporal blurs",
+    "homepage": "https://github.com/FiniteSingularity/obs-composite-blur",
+    "license": "GPL-2.0-only",
+    "notes": [
+        "Needs OBS Studio 33 or later. Restart OBS after installing or updating.",
+        "OBS finds the plugin through the OBS_PLUGINS_PATH environment variable, so it works with both Scoop's OBS and a normal install.",
+        "If you installed Composite Blur another way before, remove that copy."
+    ],
+    "suggest": {
+        "OBS Studio": "extras/obs-studio"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/FiniteSingularity/obs-composite-blur/releases/download/v1.6.1/obs-composite-blur-1.6.1-windows-x64.zip",
+            "hash": "65dfa54db99cfb04df669223455831497649a4ac7c1f534f8b2474e1716969b6"
+        }
+    },
+    "env_set": {
+        "OBS_PLUGINS_PATH": "$dir"
+    },
+    "checkver": {
+        "github": "https://github.com/FiniteSingularity/obs-composite-blur"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/FiniteSingularity/obs-composite-blur/releases/download/v$version/obs-composite-blur-$version-windows-x64.zip"
+            }
+        }
+    }
+}
